@@ -42,6 +42,13 @@
 		</dependency>
 
         <!-- Pruebas -->
+        <!-- Puente para que Spring Boot ejecute JUnit 4 -->
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
