@@ -1,10 +1,11 @@
 package com.dlcorrea.MediTrack.service;
 
 import java.util.*;
-
 import org.springframework.stereotype.Service;
 import com.dlcorrea.MediTrack.model.Appointment;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+
 /**
  * AppointmentService
  */
@@ -22,4 +23,19 @@ public class AppointmentService {
         );
     }
 
+    public Flux<Appointment> getValidAppointments() {
+        return getAllApointments()
+                .filter(app -> app.getCostusd() > 0 && app.getNotifyEmails() != null
+                        && !app.getNotifyEmails().isEmpty())
+                .map(app -> new Appointment(app.getId(), app.getPatientName(), app.getSpecialty(), app.getCostusd(),
+                        app.getNotifyEmails()))
+                .defaultIfEmpty(new Appointment("A0", "John Doe", "GENERAL", 1.0, List.of("admin@meditrack.com")));
+    }
+
+    public Mono<Appointment> findById(String id) {
+        return getValidAppointments()
+                .filter(app -> app.getId().equals(id))
+                .next()
+                .switchIfEmpty(Mono.error(new RuntimeException("Cita no encontrada con ID " + id)));
+    }
 }

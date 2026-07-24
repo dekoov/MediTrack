@@ -34,7 +34,7 @@ public final class Appointment {
         return costUsd;
     }
 
-    public List<String> getNotifyEmails(){
+    public List<String> getNotifyEmails() {
         return Collections.unmodifiableList(new ArrayList<>(this.notifyEmails));
     }
 
